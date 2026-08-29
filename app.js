@@ -20,6 +20,8 @@ const countries = Object.entries(countryNames).flatMap(([region,names]) => names
 let currentSort='value', region='Alle', query='', saved=new Set(), inflation=2.3, months=6, showVisited=false, travelParty='solo';
 let visited=new Set(JSON.parse(localStorage.getItem('rejsekompasset-visited')||'[]'));
 const grid=document.querySelector('#featuredGrid'), table=document.querySelector('#countryTable');
+const undoNotice=document.querySelector('#undoNotice'), undoMessage=document.querySelector('#undoMessage');
+let lastVisited, undoTimeout;
 const flightBase={Europa:950,Asien:3350,Afrika:2700,Amerika:3900,Oceanien:6200};
 const airports=[{code:'AAR',name:'Aarhus Lufthavn',access:0,factor:{Europa:1.19,Asien:1.24,Afrika:1.22,Amerika:1.27,Oceanien:1.28}},{code:'BLL',name:'Billund Lufthavn',access:380,factor:{Europa:1.02,Asien:1.08,Afrika:1.06,Amerika:1.10,Oceanien:1.12}},{code:'CPH',name:'København',access:590,factor:{Europa:.94,Asien:.90,Afrika:.93,Amerika:.94,Oceanien:.95}},{code:'HAM',name:'Hamburg',access:790,factor:{Europa:.88,Asien:.97,Afrika:.98,Amerika:1.00,Oceanien:1.03}}];
 function priceFactor(){return Math.pow(1+inflation/100,months/12);}
@@ -39,4 +41,7 @@ document.querySelectorAll('input[name="travelParty"]').forEach(input=>input.addE
 document.querySelector('#visitedToggle').addEventListener('click',()=>{showVisited=!showVisited;render()});
 document.querySelector('#age').addEventListener('input',updateLifeCalculator);
 document.querySelector('#finishAge').addEventListener('input',updateLifeCalculator);
+document.addEventListener('click',event=>{const button=event.target.closest('[data-visited]');if(!button||visited.has(button.dataset.visited))return;lastVisited=button.dataset.visited;setTimeout(()=>{undoMessage.textContent=`${lastVisited} er markeret som besøgt.`;undoNotice.hidden=false;undoNotice.style.display='flex';clearTimeout(undoTimeout);undoTimeout=setTimeout(()=>{undoNotice.hidden=true;lastVisited=undefined;},6000);},0);});
+document.querySelector('#undoVisited').addEventListener('click',()=>{if(!lastVisited)return;visited.delete(lastVisited);localStorage.setItem('rejsekompasset-visited',JSON.stringify([...visited]));undoNotice.hidden=true;lastVisited=undefined;clearTimeout(undoTimeout);render()});
+document.querySelector('#visitedToggle').addEventListener('click',()=>setTimeout(()=>{if(showVisited)document.querySelectorAll('.row-visited.is-visited').forEach(button=>{button.textContent='Fjern markering';});},0));
 render();
