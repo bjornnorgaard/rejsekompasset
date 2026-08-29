@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f2ed" />
+    <title>Rejsekompasset — Rejser på din måde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="topbar">
+        <a class="logo" href="#top"><span class="logo-mark">R</span> Rejsekompasset</a>
+        <div class="nav-links"><a href="#rangering">Inspiration</a><a href="#lande">Udforsk verden</a><button class="saved-button" id="savedButton">♡ <span>Min liste</span> <b id="savedCount">0</b></button></div>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">REJSER, DER FØLES SOM DIG</p>
+          <h1>Et lille afbræk.<br /><em>Et stort minde.</em></h1>
+          <p class="intro">Find steder, der er værd at tage af sted for — med Aarhus som udgangspunkt og den billigste vej til lufthavnen regnet med.</p>
+          <div class="origin-picker"><span>Du rejser fra</span><strong>📍 Aarhus</strong><small>Vi sammenligner AAR · BLL · CPH · HAM</small></div>
+          <a class="discover" href="#rangering">Find min næste rejse <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-label="Illustration af en sol over bjerge">
+          <div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="ground"></div>
+          <span class="hero-label">Tag af sted<br />med ro i maven</span>
+        </div>
+      </section>
+
+      <section class="method">
+        <div><span>01</span><p><strong>Gode oplevelser</strong> kultur, natur, mad og plads til at sænke tempoet.</p></div>
+        <div><span>02</span><p><strong>Trygt at lande</strong> destinationer, der er lette at finde sig til rette i.</p></div>
+        <div><span>03</span><p><strong>Set fra nord</strong> budgetter er i DKK og inkluderer realistiske rejseudgifter.</p></div>
+      </section>
+
+      <aside class="safety-notice" aria-label="Sikkerhedsfilter">
+        <span class="safety-dot">✓</span>
+        <div><strong>Sikkerhedsfilter er aktivt</strong><p>Lande med rødt rejseråd er fjernet fra inspiration og rangering. Rejsevejledninger kan ændre sig hurtigt og kan gælde dele af et land.</p></div>
+        <a href="https://um.dk/rejse-og-ophold/rejse-til-udlandet/rejsevejledninger" target="_blank" rel="noreferrer">Se Udenrigsministeriets aktuelle råd ↗</a>
+      </aside>
+
+      <section class="price-engine" aria-labelledby="price-engine-heading">
+        <div class="engine-copy"><p class="eyebrow">ET BUDGET DER FØLGER MED</p><h2 id="price-engine-heading">Pris på rejsen,<br /><em>som den ser ud nu.</em></h2><p>Juster forventet prisudvikling og hvornår du vil af sted. Vi opdaterer dagsbudget og flyoverslag med det samme.</p></div>
+        <div class="engine-panel">
+          <div class="engine-top"><span>DIT PRISSCENARIE</span><b id="priceFactor">+0,0%</b></div>
+          <fieldset class="travel-party"><legend>HVORDAN REJSER DU?</legend><label><input type="radio" name="travelParty" value="solo" checked /><span>Alene<br /><small>Eget værelse</small></span></label><label><input type="radio" name="travelParty" value="couple" /><span>Som par<br /><small>Delt værelse</small></span></label></fieldset>
+          <label class="range-label" for="inflation">Årlig prisudvikling <output id="inflationOutput">2,3%</output></label>
+          <input id="inflation" type="range" min="-2" max="8" value="2.3" step="0.1" />
+          <label class="range-label" for="months">Afrejse om <output id="monthsOutput">6 måneder</output></label>
+          <input id="months" type="range" min="0" max="18" value="6" step="1" />
+          <p class="engine-note">Overnatning justeres for eget eller delt værelse. Flypriser er vejledende returbilletter pr. person, inkl. transport fra Aarhus til lufthavnen.</p>
+        </div>
+      </section>
+
+      <section class="life-calculator" aria-labelledby="life-heading">
+        <div class="life-intro"><p class="eyebrow">DIN PERSONLIGE REJSETIDSLINJE</p><h2 id="life-heading">Hvor langt kan<br />dit pas nå?</h2><p>Se, hvad det kræver at opleve resten af de destinationer, der stadig står åbne på din liste.</p></div>
+        <div class="life-panel">
+          <div class="life-inputs"><label>Din alder<input id="age" type="number" min="18" max="100" value="35" inputmode="numeric" /></label><label>Færdig som<input id="finishAge" type="number" min="19" max="105" value="70" inputmode="numeric" /></label></div>
+          <div class="life-results"><div><span>ÅR TIL MÅL</span><strong id="yearsToGo">35</strong><small>år</small></div><div><span>DESTINATIONER / ÅR</span><strong id="countriesPerYear">4,9</strong><small>lande</small></div></div>
+          <p id="lifeNote" class="life-note">Beregnet ud fra 172 sikre, endnu ikke-besøgte destinationer.</p>
+        </div>
+      </section>
+
+      <section class="ranking" id="rangering">
+        <div class="section-heading"><div><p class="eyebrow">DIN REJSEINSPIRATION</p><h2>Steder at glæde sig til</h2></div><p class="heading-note">Billigste afrejse sammenlignet fra<br /><span>Aarhus, Billund, København og Hamburg.</span></p></div>
+        <div class="controls">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-sort="value">Mest for pengene</button>
+            <button class="tab" data-sort="experience">Mest inspirerende</button>
+            <button class="tab" data-sort="budget">Skånsom mod budgettet</button>
+          </div>
+          <button class="visited-toggle" id="visitedToggle" type="button">Vis besøgte (0)</button>
+          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Søg efter et land" /></label>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </section>
+
+      <section class="all-countries" id="lande">
+        <div class="country-header"><div><p class="eyebrow">HELE VERDEN</p><h2>Udforsk i dit tempo</h2></div><p id="countryCount">Sikre destinationer</p></div>
+        <div class="filters">
+          <button class="filter active" data-region="Alle">Alle regioner</button>
+          <button class="filter" data-region="Europa">Europa</button><button class="filter" data-region="Asien">Asien</button><button class="filter" data-region="Afrika">Afrika</button><button class="filter" data-region="Amerika">Amerika</button><button class="filter" data-region="Oceanien">Oceanien</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>LAND</th><th>REGION</th><th>OPLEVELSER</th><th>PRISNIVEAU / DAG</th><th>BILLIGST FRA</th><th>VÆRDI</th><th></th><th></th></tr></thead><tbody id="countryTable"></tbody></table></div>
+      </section>
+    </main>
+    <footer><span>REJSEKOMPASSET</span><p>Et rejseindeks til dig, der gerne vil rejse både mere og bedre. Tal er vejledende.</p><a href="#top">Til toppen ↑</a></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

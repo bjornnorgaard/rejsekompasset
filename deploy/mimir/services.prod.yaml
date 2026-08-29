@@ -1,0 +1,15 @@
+services:
+  web:
+    image:
+      tag: initial
+    ports:
+      - name: http
+        containerPort: 8080
+        servicePort: 80
+        visibility: internet
+    probes:
+      port: http
+      liveness:
+        path: /healthz
+      readiness:
+        path: /healthz
