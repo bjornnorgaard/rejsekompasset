@@ -1,7 +1,7 @@
 services:
   web:
     image:
-      tag: "98ab89abba61b5504140a336f95d861b443a9d8a"
+      tag: "d85fadde9af185b3b910df78228b05f18dbf448b"
       repository: ghcr.io/bjornnorgaard/rejsekompasset
     ports:
       - name: http
