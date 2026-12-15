@@ -1,4 +1,4 @@
-FROM nginx:1.27.5-alpine
+FROM nginx:1.31.0-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY index.html style.css app.js /usr/share/nginx/html/
